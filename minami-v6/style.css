@@ -357,3 +357,46 @@ footer{background:#151f2c;color:#f2eadb;border-color:#b6975a}
   border-bottom: 1px solid var(--tab-light);
   box-shadow: 2px 2px 0 -1px var(--tab-edge), 2px 2px 5px var(--tab-glow);
 }
+
+
+/* v6: area-specific, independently expandable shop entries */
+.area-list-note { color:#746b5b; font-size:12px; line-height:1.5; margin:0 0 12px; }
+.area-shop-list { display:grid; gap:9px; min-width:0; margin:12px 0 15px; }
+.content-section details.area-shop {
+  border:1px solid #d6c4a3; border-radius:6px; background:#fffdf9;
+  margin:0; min-width:0; overflow:hidden;
+}
+.area-shop > .area-shop-toggle {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  min-height:49px; padding:12px 14px; margin:0; list-style:none;
+  background:linear-gradient(115deg,#f7eed9,#eee0c3);
+  color:#253247; cursor:pointer; border-radius:0; border:0;
+  box-shadow:inset 3px 0 0 #b4935a;
+}
+.area-shop > .area-shop-toggle::-webkit-details-marker { display:none; }
+.area-shop > .area-shop-toggle::marker { content:""; }
+.area-shop-toggle h3 {
+  margin:0; color:inherit; font-family:inherit; font-size:clamp(13px,3.6vw,17px);
+  font-weight:750; line-height:1.4; min-width:0; overflow-wrap:anywhere;
+}
+.area-shop-chevron {
+  width:9px; height:9px; border-right:2px solid #93713a; border-bottom:2px solid #93713a;
+  flex:0 0 9px; transform:rotate(45deg); margin:0 3px 4px 0;
+  transition:transform .15s ease;
+}
+.area-shop[open] > .area-shop-toggle { background:linear-gradient(115deg,#f0e0bc,#e6d0a5); border-bottom:1px solid #d6c4a3; }
+.area-shop[open] > .area-shop-toggle .area-shop-chevron { transform:rotate(225deg); margin-bottom:0; }
+.area-shop > .area-shop-toggle:focus-visible { outline:2px solid #987136; outline-offset:-3px; }
+.area-shop-content { padding:12px 0 0; min-width:0; overflow-wrap:anywhere; }
+.area-shop-content > .store-banner { width:calc(100% - 24px); margin:0 12px 12px; }
+.area-shop-content .store-heading { margin:12px 0 6px; }
+.area-shop-content .store-heading:first-child { margin-top:0; }
+.area-shop-content .address-note { display:block; margin-top:3px; color:#716b62; font-size:inherit; line-height:1.55; }
+.area-shop-content .store-price-scroll { overflow-x:auto; }
+.area-shop-content .store-price-table th, .area-shop-content .store-price-table td { vertical-align:top; }
+.area-info-note, .area-fee-note { font-size:12px; line-height:1.65; color:#6b6356; }
+.area-shop-content .store-fee-content ul { padding-left:18px; font-size:12px; line-height:1.65; }
+.area-fee-dl { margin:5px 0 10px; font-size:12px; }
+.area-fee-dl > div { display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid #ded5c4; }
+.area-fee-dl dd { margin:0; text-align:right; }
+@media(prefers-reduced-motion:reduce){ .area-shop-chevron { transition:none; } }
