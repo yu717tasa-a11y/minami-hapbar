@@ -316,3 +316,44 @@ footer{background:#151f2c;color:#f2eadb;border-color:#b6975a}
   .contents .toc-link .toc-icon { width: 44px; flex-basis: 44px; }
   .contents .toc-emoji { font-size: 25px; }
 }
+
+
+/* v6 — active ranking tab illumination */
+.rank-tab-overall[aria-selected="true"] {
+  --tab-top: #a06d22;
+  --tab-bottom: #78501b;
+  --tab-light: #fff4d4;
+  --tab-edge: #c49339;
+  --tab-glow: #d9a13a88;
+}
+.rank-tab-beginner[aria-selected="true"] {
+  --tab-top: #367b5c;
+  --tab-bottom: #285840;
+  --tab-light: #e8fff0;
+  --tab-edge: #70b38b;
+  --tab-glow: #62b68577;
+}
+.rank-tab-women[aria-selected="true"] {
+  --tab-top: #b34f70;
+  --tab-bottom: #84394f;
+  --tab-light: #fff0f5;
+  --tab-edge: #d47b99;
+  --tab-glow: #db719980;
+}
+.rank-tabbar .rank-tab[aria-selected="true"] {
+  z-index: 1;
+  background: linear-gradient(150deg, var(--tab-top), var(--tab-bottom));
+  color: #fff;
+  border-color: var(--tab-light);
+  box-shadow:
+    inset 0 0 0 1px var(--tab-light),
+    0 0 0 1px var(--tab-edge),
+    0 0 7px 2px var(--tab-glow),
+    0 3px 7px #3d2b1917;
+}
+.rank-tabbar .rank-tab[aria-selected="true"]::after {
+  background: var(--tab-bottom);
+  border-right: 1px solid var(--tab-light);
+  border-bottom: 1px solid var(--tab-light);
+  box-shadow: 2px 2px 0 -1px var(--tab-edge), 2px 2px 5px var(--tab-glow);
+}
