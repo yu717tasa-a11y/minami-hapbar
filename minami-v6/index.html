@@ -34,6 +34,37 @@
 #prices button:focus-visible{outline:2px solid #9c772e;outline-offset:3px}
 @media(max-width:380px){#prices .pc-table th,#prices .pc-table td{padding:8px 5px}#prices .pc-breakdown th,#prices .pc-breakdown td{padding:5px 3px}}
 </style>
+
+<style id="area-banner-layout-fix">
+/* 店舗一覧のみ：店名と矢印を上段、横長画像を下段に固定 */
+.content-section .area-shop > .area-shop-toggle {
+  display:grid; grid-template-columns:minmax(0,1fr) 40px;
+  grid-template-rows:minmax(49px,auto) auto; align-items:center;
+  justify-content:stretch; gap:0; padding:0; min-width:0;
+}
+.content-section .area-shop > .area-shop-toggle h3 {
+  grid-column:1; grid-row:1; min-width:0; padding:12px 0 12px 14px;
+}
+.content-section .area-shop > .area-shop-toggle .area-shop-chevron {
+  grid-column:2; grid-row:1; justify-self:center; margin-right:3px;
+}
+.content-section .area-shop > .area-shop-toggle .area-shop-banner {
+  grid-column:1 / -1; grid-row:2; position:relative; display:block;
+  width:100%; min-width:0; aspect-ratio:3.5 / 1; max-height:155px;
+  overflow:hidden; isolation:isolate; background:#15131a;
+  border-top:1px solid #d6c4a3;
+}
+.content-section .area-shop-banner::before {
+  content:""; position:absolute; inset:-16px; z-index:-1;
+  background:var(--area-image) center / cover no-repeat;
+  filter:blur(16px) brightness(.66);
+}
+.content-section .area-shop-banner > img {
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  max-width:100%; max-height:100%; margin:0;
+  object-fit:contain; object-position:center;
+}
+</style>
 </head><body id="top"><a class="skip" href="#contents">目次へ移動</a><main><section class="hero"><div aria-hidden="true" class="city"></div><div class="wrap hero-inner"><h1><em>ミナミ</em>・難波・心斎橋のハプバー</h1><p class="hero-sub">ハプニングバーおすすめランキング・料金比較</p><p class="eyebrow">大阪ミナミ ｜ 難波・心斎橋・東心斎橋・日本橋・谷町九丁目</p></div></section><section class="contents" id="contents"><div class="wrap"><h2>目的別にお店を探す</h2><p class="toc-intro">気になる項目から、ぴったりのハプバー情報をチェック</p><nav aria-label="ページ内目次" class="toc">
 <a class="toc-link book" href="#about"><span class="toc-icon" aria-hidden="true"><span class="toc-emoji">📖</span></span><span class="toc-text"><small>01</small><strong><span>難波・心斎橋の</span><span>ハプバーとは？</span></strong></span><span aria-hidden="true" class="chev">›</span></a>
 <a class="toc-link" href="#ranking"><span class="toc-icon" aria-hidden="true"><span class="toc-emoji">🏅</span></span><span class="toc-text"><small>02</small><strong><span>難波のハプバー</span><span>ランキング</span></strong></span><span aria-hidden="true" class="chev">›</span></a>
