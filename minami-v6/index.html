@@ -66,9 +66,16 @@
 }
 </style>
 <style id="map-legend-styles">
-#map .map-area-legend{display:flex;flex-wrap:wrap;gap:7px 15px;list-style:none;padding:0;margin:12px 0 10px;color:#26364b;font-size:clamp(12px,3.4vw,15px)}
-#map .map-area-legend li{display:flex;align-items:center;gap:6px;margin:0;white-space:nowrap}
-#map .map-area-legend li>span{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--pin-color);flex:none}
+#map .map-area-legend{display:grid;list-style:none;padding:0;margin:12px 0;color:#26364b;font-size:clamp(12px,3.4vw,15px);border:1px solid #d9d1c0;border-radius:6px;overflow:hidden}
+#map .map-area-legend>li{display:grid;grid-template-columns:minmax(86px,22%) minmax(0,1fr);align-items:start;gap:10px;padding:10px 11px;margin:0;background:#fffdf9;border-bottom:1px solid #e4ddce}
+#map .map-area-legend>li:last-child{border-bottom:0}
+#map .map-legend-area{display:flex;gap:7px;align-items:center;line-height:1.5;padding-top:2px}
+#map .map-legend-pin{position:relative;display:inline-block;width:13px;height:13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pin-color);flex:0 0 13px}
+#map .map-legend-pin::after{content:"";position:absolute;left:4px;top:4px;width:5px;height:5px;border-radius:50%;background:#fff}
+#map .map-legend-stores{display:flex;flex-wrap:wrap;align-items:center;gap:5px 0;list-style:none;padding:0;margin:0;line-height:1.65}
+#map .map-legend-stores>li{display:inline;margin:0;overflow-wrap:anywhere}
+#map .map-legend-stores>li:not(:last-child)::after{content:"・";color:#9b927e;margin:0 3px}
+@media(max-width:380px){#map .map-area-legend>li{grid-template-columns:80px minmax(0,1fr);gap:7px;padding:9px 8px}}
 </style>
 </head><body id="top"><a class="skip" href="#contents">目次へ移動</a><main><section class="hero"><div aria-hidden="true" class="city"></div><div class="wrap hero-inner"><h1><em>ミナミ</em>・難波・心斎橋のハプバー</h1><p class="hero-sub">ハプニングバーおすすめランキング・料金比較</p><p class="eyebrow">大阪ミナミ ｜ 難波・心斎橋・東心斎橋・日本橋・谷町九丁目</p></div></section><section class="contents" id="contents"><div class="wrap"><h2>目的別にお店を探す</h2><p class="toc-intro">気になる項目から、ぴったりのハプバー情報をチェック</p><nav aria-label="ページ内目次" class="toc">
 <a class="toc-link book" href="#about"><span class="toc-icon" aria-hidden="true"><span class="toc-emoji">📖</span></span><span class="toc-text"><small>01</small><strong><span>難波・心斎橋の</span><span>ハプバーとは？</span></strong></span><span aria-hidden="true" class="chev">›</span></a>
@@ -276,11 +283,31 @@
  <div class="map-toolbar"><span>Google マップ</span><a class="map-open" href="https://www.google.com/maps/d/viewer?mid=1OnUD-xCmexOp9CqBZOTrNFks5xN6qRc&amp;hl=ja&amp;ll=34.67158%2C135.50697&amp;z=17" target="_blank" rel="noopener noreferrer">大きな地図で見る ↗</a></div>
  <iframe class="minami-shop-map" src="https://www.google.com/maps/d/embed?mid=1OnUD-xCmexOp9CqBZOTrNFks5xN6qRc&amp;hl=ja&amp;ll=34.67158%2C135.50697&amp;z=17" title="ミナミのハプバーマップ（Google マイマップ）" width="640" height="480" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
-<ul class="map-area-legend" aria-label="地図のピンの色分け">
-<li><span style="--pin-color:#d94b4b" aria-hidden="true"></span>難波</li>
-<li><span style="--pin-color:#2786cf" aria-hidden="true"></span>心斎橋</li>
-<li><span style="--pin-color:#32976b" aria-hidden="true"></span>日本橋</li>
-<li><span style="--pin-color:#9255b5" aria-hidden="true"></span>谷町九丁目</li>
+<ul class="map-area-legend" aria-label="地図に掲載している16店舗の色分け">
+<li style="--pin-color:#d94b4b"><div class="map-legend-area"><span class="map-legend-pin" aria-hidden="true"></span><strong>難波</strong></div><ul class="map-legend-stores">
+<li>ROMANTIC</li>
+<li>RED REVOLUTION</li>
+</ul></li>
+<li style="--pin-color:#2786cf"><div class="map-legend-area"><span class="map-legend-pin" aria-hidden="true"></span><strong>心斎橋</strong></div><ul class="map-legend-stores">
+<li>GENTLY</li>
+<li>RED DRAGON 本店</li>
+<li>CROSS OWL</li>
+<li>Rosier</li>
+<li>XOXO Melinda</li>
+<li>SECRET</li>
+<li>くろねこ</li>
+</ul></li>
+<li style="--pin-color:#32976b"><div class="map-legend-area"><span class="map-legend-pin" aria-hidden="true"></span><strong>日本橋</strong></div><ul class="map-legend-stores">
+<li>Madonna</li>
+<li>ROSE</li>
+<li>ESZ</li>
+<li>Perv</li>
+<li>datura EDEN</li>
+</ul></li>
+<li style="--pin-color:#9255b5"><div class="map-legend-area"><span class="map-legend-pin" aria-hidden="true"></span><strong>谷町九丁目</strong></div><ul class="map-legend-stores">
+<li>Second難波</li>
+<li>Oasis</li>
+</ul></li>
 </ul>
 <p class="map-caption">※地図上のピンは、各店舗が公開している所在地または来店時の案内地点の目安です。所在地非公開の店舗は、実際の店舗所在地ではなく、公式サイトで案内されている電話連絡時の目印を表示しています。入店方法は各店舗の公式案内をご確認ください。</p>
 <p class="map-caption">※サロンVoile（ヴェール）は明確な案内地点を確認できていないため、地図への掲載を見送っています。</p>
